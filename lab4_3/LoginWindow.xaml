@@ -1,0 +1,58 @@
+﻿<Window x:Class="lab4_3.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Авторизація — Система продажу автобусних квитків"
+        Height="460" Width="460"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource BgDarkBrush}">
+    <Grid Margin="24">
+        <Border Style="{StaticResource CardStyle}" VerticalAlignment="Center">
+            <StackPanel>
+                <TextBlock Text="Система продажу автобусних квитків"
+                           Style="{StaticResource TitleTextStyle}"
+                           Margin="0,0,0,6" />
+                <TextBlock Text="Вхід до клієнтської частини (Варіант 3)"
+                           Style="{StaticResource MutedTextStyle}"
+                           TextAlignment="Center"
+                           Margin="0,0,0,18" />
+
+                <TextBlock Text="Логін" Style="{StaticResource LabelTextStyle}" />
+                <TextBox Text="{Binding Login, UpdateSourceTrigger=PropertyChanged}"
+                         IsEnabled="{Binding IsIdle}"
+                         Style="{StaticResource InputTextBoxStyle}"
+                         Margin="0,0,0,12" />
+
+                <TextBlock Text="Пароль" Style="{StaticResource LabelTextStyle}" />
+                <PasswordBox x:Name="PasswordBoxInput"
+                             IsEnabled="{Binding IsIdle}"
+                             PasswordChanged="PasswordBoxInput_PasswordChanged"
+                             Style="{StaticResource InputPasswordBoxStyle}"
+                             Margin="0,0,0,6" />
+
+                <TextBlock Text="{Binding ErrorText}"
+                           Style="{StaticResource ErrorTextStyle}" />
+
+                <TextBlock Text="Зачекайте, виконується запит..."
+                           Style="{StaticResource MutedTextStyle}"
+                           Visibility="{Binding IsBusy, Converter={StaticResource BoolToVis}}"
+                           Margin="0,0,0,8" />
+
+                <Button Content="Увійти"
+                        Click="LoginButton_Click"
+                        IsEnabled="{Binding IsIdle}"
+                        Style="{StaticResource PrimaryButtonStyle}"
+                        Margin="0,4,0,10" />
+
+                <Button Content="Реєстрація"
+                        Click="RegisterButton_Click"
+                        IsEnabled="{Binding IsIdle}"
+                        Style="{StaticResource SecondaryButtonStyle}" />
+
+                <TextBlock Text="Тестовий акаунт: passenger / Pass123!"
+                           Style="{StaticResource MutedTextStyle}"
+                           TextAlignment="Center"
+                           Margin="0,14,0,0" />
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

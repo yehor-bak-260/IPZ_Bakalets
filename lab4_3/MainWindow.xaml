@@ -1,0 +1,143 @@
+﻿<Window x:Class="lab4_3.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Пошук автобусних рейсів — Система продажу автобусних квитків"
+        Height="580" Width="920"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource BgDarkBrush}">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Верхня панель -->
+        <Grid Grid.Row="0" Margin="0,0,0,14">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0">
+                <TextBlock Text="Пошук та вибір автобусного рейсу"
+                           Style="{StaticResource TitleTextStyle}"
+                           TextAlignment="Left" />
+                <TextBlock x:Name="UserGreetingText"
+                           Style="{StaticResource MutedTextStyle}" />
+            </StackPanel>
+
+            <Button Grid.Column="1"
+                    Content="Вийти"
+                    Click="LogoutButton_Click"
+                    IsEnabled="{Binding IsIdle}"
+                    Style="{StaticResource SecondaryButtonStyle}"
+                    VerticalAlignment="Center" />
+        </Grid>
+
+        <!-- Фільтри пошуку рейсів -->
+        <Border Grid.Row="1" Style="{StaticResource CardStyle}" Margin="0,0,0,14">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="12" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="12" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="12" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="Місце відправлення" Style="{StaticResource LabelTextStyle}" />
+                    <ComboBox ItemsSource="{Binding Cities}"
+                              SelectedItem="{Binding FromCity}"
+                              IsEnabled="{Binding IsIdle}"
+                              Style="{StaticResource InputComboBoxStyle}" />
+                </StackPanel>
+
+                <StackPanel Grid.Column="2">
+                    <TextBlock Text="Місце прибуття" Style="{StaticResource LabelTextStyle}" />
+                    <ComboBox ItemsSource="{Binding Cities}"
+                              SelectedItem="{Binding ToCity}"
+                              IsEnabled="{Binding IsIdle}"
+                              Style="{StaticResource InputComboBoxStyle}" />
+                </StackPanel>
+
+                <StackPanel Grid.Column="4">
+                    <TextBlock Text="Дата відправлення" Style="{StaticResource LabelTextStyle}" />
+                    <DatePicker SelectedDate="{Binding DepartureDate, UpdateSourceTrigger=LostFocus}"
+                                SelectedDateFormat="Short"
+                                IsEnabled="{Binding IsIdle}"
+                                FontSize="13"
+                                Padding="6" />
+                </StackPanel>
+
+                <Button Grid.Column="6"
+                        Content="Пошук"
+                        Click="SearchRoutesButton_Click"
+                        IsEnabled="{Binding IsIdle}"
+                        Style="{StaticResource PrimaryButtonStyle}"
+                        VerticalAlignment="Bottom" />
+            </Grid>
+        </Border>
+
+        <!-- Таблиця знайдених рейсів -->
+        <Border Grid.Row="2" Style="{StaticResource CardStyle}" Padding="14">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0"
+                           Text="Доступні рейси"
+                           Style="{StaticResource LabelTextStyle}"
+                           Margin="0,0,0,8" />
+
+                <DataGrid Grid.Row="1"
+                          ItemsSource="{Binding Routes}"
+                          SelectedItem="{Binding SelectedRoute}"
+                          Style="{StaticResource RoutesDataGridStyle}">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Рейс" Binding="{Binding RouteNumber}" Width="90" />
+                        <DataGridTextColumn Header="Звідки" Binding="{Binding FromCity}" Width="*" />
+                        <DataGridTextColumn Header="Куди" Binding="{Binding ToCity}" Width="*" />
+                        <DataGridTextColumn Header="Дата" Binding="{Binding DepartureDate, StringFormat=dd.MM.yyyy}" Width="110" />
+                        <DataGridTextColumn Header="Відправлення" Binding="{Binding DepartureTime}" Width="115" />
+                        <DataGridTextColumn Header="Прибуття" Binding="{Binding ArrivalTime}" Width="105" />
+                        <DataGridTextColumn Header="Ціна (грн)" Binding="{Binding BasePrice}" Width="105" />
+                        <DataGridTextColumn Header="Вільних місць" Binding="{Binding FreeSeats}" Width="120" />
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </Border>
+
+        <!-- Нижній рядок: помилки, статус та кнопка переходу до вибору місць -->
+        <Grid Grid.Row="3" Margin="0,12,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                <TextBlock Text="{Binding ErrorText}"
+                           Style="{StaticResource ErrorTextStyle}"
+                           Margin="0" />
+                <TextBlock Text="{Binding StatusText}"
+                           Style="{StaticResource MutedTextStyle}"
+                           Foreground="#34D399" />
+                <TextBlock Text="Виконується запит до сервера..."
+                           Style="{StaticResource MutedTextStyle}"
+                           Visibility="{Binding IsBusy, Converter={StaticResource BoolToVis}}" />
+            </StackPanel>
+
+            <Button Grid.Column="1"
+                    Content="Вибрати місце та квиток"
+                    Click="SelectSeatButton_Click"
+                    IsEnabled="{Binding IsIdle}"
+                    Style="{StaticResource PrimaryButtonStyle}" />
+        </Grid>
+    </Grid>
+</Window>
